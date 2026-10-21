@@ -421,7 +421,7 @@
       const qs = mode === 'slim'
         ? L.smartRound(p.stats, ROUND_SIZE.slim, undefined, knownTables(p), div)
         : L.buildRound(tables, ROUND_SIZE[mode], undefined, ops);
-      game.queue = qs.map((q) => ({ q, retry: false }));
+      game.queue = qs.map((q) => ({ q }));
     }
     showQuestion();
   }
@@ -563,12 +563,11 @@
     const given = Number(value);
     const ms = Date.now() - game.qStart;
     const correct = given === q.answer;
-    const item = game.queue[game.idx];
     game.locked = true;
 
     p.stats[q.key] = L.updateFact(p.stats[q.key], correct, ms);
-    game.answers.push({ q, given, correct, ms, retry: !!item.retry });
-    if (correct && !item.retry) game.score++;
+    game.answers.push({ q, given, correct, ms });
+    if (correct) game.score++;
     persist();
 
     // Test: no feedback until the end.
@@ -596,11 +595,6 @@
       Sound.play('wrong');
       sign.classList.add('is-wrong');
       fb.innerHTML = `<span class="fb-icon miss" aria-hidden="true">✗</span> Bijna! <b>${sumText(q)} = ${q.answer}</b>`;
-      if (game.mode === 'oefenen' || game.mode === 'slim') {
-        // The same question comes back later in the round.
-        const at = Math.min(game.idx + 3, game.queue.length);
-        game.queue.splice(at, 0, { q, retry: true });
-      }
       if (race) game.timers.push(setTimeout(nextQuestion, 1500));
       else showHint(q);
     }

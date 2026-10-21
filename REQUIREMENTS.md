@@ -47,7 +47,7 @@ Priorities: **M** = Must (v1), **S** = Should (v1 if time allows), **C** = Could
 ### 4.1 Practice (Oefenen). **M**
 - Uses the table selection from §4.0 (one table or a mix).
 - Rounds of 10 questions. There is no time pressure.
-- After a wrong answer, the correct answer is shown and the same question comes back later in the round.
+- After a wrong answer, the correct answer is shown. The round stays at 10 questions: the missed question is not added again.
 
 ### 4.2 Time challenge (Tijdrace). **M**
 - The player answers as many questions as possible in 60 seconds.
@@ -183,7 +183,7 @@ Priorities: **M** = Must (v1), **S** = Should (v1 if time allows), **C** = Could
 
 - A child can select tables 3, 6 and 7 together and get a round with mixed questions from all three.
 - A new child can create a profile, pick the table of 7, and play a Practice round of 10 questions using only touch.
-- A wrong answer shows the correct fact, and that fact reappears in the same round.
+- A wrong answer shows the correct fact, and the round does not grow with an extra question.
 - The time challenge ends at exactly 60 s and saves a new personal best.
 - Stars on the home screen update correctly after a round, and survive a page reload.
 - Two profiles on the same device keep separate progress.
