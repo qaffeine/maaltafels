@@ -455,7 +455,7 @@ body[data-theme="obby"] {
     radial-gradient(circle, rgba(27, 33, 41, .09) 3px, transparent 3.5px) 0 0 / 24px 24px,
     var(--grass);
 }
-[data-theme="obby"] :is(.btn, .chip, .who, .streak, .goal, .icon-btn, .timer, .race-score,
+[data-theme="obby"] :is(.btn, .chip, .who, .streak, .goal, .goal-extra, .icon-btn, .timer, .race-score,
   .side-score, .progress, .progress-fill, .hold-btn, .bubble, .avatar-opt span) {
   border-radius: 6px;
 }
@@ -507,7 +507,13 @@ body[data-theme="obby"] {
 .goal-done .goal-fill { stroke: var(--leaf-dark); }
 .game-top .goal { min-height: 40px; padding: 4px 12px 4px 6px; font-size: .9rem; white-space: nowrap; }
 .game-top .goal svg { width: 26px; height: 26px; }
-@media (max-width: 420px) { .game-top { gap: 8px; } .game-top .goal span { display: none; } .game-top .goal { padding: 4px; } }
+.goal-extra { padding: 2px 8px; border-radius: 999px; background: var(--paper); font-size: .85em; }
+@media (max-width: 420px) {
+  .game-top { gap: 8px; }
+  .game-top .goal-text { display: none; }
+  .game-top .goal { padding: 4px; }
+  .game-top .goal-extra { margin-right: 4px; }
+}
 
 /* ---------- hint after a wrong answer ---------- */
 

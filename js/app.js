@@ -151,17 +151,24 @@
   }
 
   // Ring that fills up towards today's practice goal.
+  // Once the goal is reached, the chip counts the extra time practised on top of it.
   function goalChip(p, secs = todaySeconds(p)) {
     const goal = goalMinutes(p);
     const done = Math.min(1, secs / (goal * 60));
     const min = Math.floor(secs / 60);
     const C = 2 * Math.PI * 11;
-    return `<span class="goal${done >= 1 ? ' goal-done' : ''}" role="img" aria-label="Dagdoel: ${min} van ${goal} minuten geoefend">
+    const extra = Math.max(0, Math.floor(secs - goal * 60));
+    const extraMin = Math.floor(extra / 60);
+    const label = done >= 1
+      ? `Dagdoel van ${goal} minuten gehaald, ${extraMin} ${extraMin === 1 ? 'minuut' : 'minuten'} extra geoefend`
+      : `Dagdoel: ${min} van ${goal} minuten geoefend`;
+    return `<span class="goal${done >= 1 ? ' goal-done' : ''}" role="img" aria-label="${label}">
       <svg viewBox="0 0 28 28" aria-hidden="true">
         <circle class="goal-track" cx="14" cy="14" r="11"/>
         <circle class="goal-fill" cx="14" cy="14" r="11" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - done)).toFixed(1)}"/>
       </svg>
-      <span aria-hidden="true">${done >= 1 ? 'Doel gehaald!' : `${min} / ${goal} min`}</span>
+      <span class="goal-text" aria-hidden="true">${done >= 1 ? 'Doel gehaald!' : `${min} / ${goal} min`}</span>
+      ${done >= 1 ? `<span class="goal-extra" aria-hidden="true">+${extraMin}:${String(extra % 60).padStart(2, '0')}</span>` : ''}
     </span>`;
   }
 
