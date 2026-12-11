@@ -29,6 +29,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font);
   font-size: 18px;
   line-height: 1.45;
@@ -42,6 +43,8 @@ body {
 }
 
 #app {
+  /* Room the padding below takes: game screens fill the rest of the screen. */
+  --app-pad-y: calc(max(16px, env(safe-area-inset-top)) + max(24px, env(safe-area-inset-bottom)));
   max-width: 980px;
   margin: 0 auto;
   padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
@@ -293,7 +296,8 @@ button:disabled { cursor: default; }
 
 /* ---------- game ---------- */
 
-.game { min-height: calc(100vh - 40px); gap: 12px; }
+/* dvh: the height actually visible, so Safari's toolbar doesn't push the answers off screen. */
+.game { min-height: calc(100vh - 40px); min-height: calc(100dvh - var(--app-pad-y)); gap: 12px; }
 .game-top { display: flex; align-items: center; gap: 14px; }
 .progress { flex: 1; height: 20px; border-radius: 999px; background: var(--paper); overflow: hidden; box-shadow: inset 0 0 0 3px var(--grass-deep); }
 .progress-fill { display: block; height: 100%; background: var(--leaf); border-radius: 999px; transition: width .3s ease; }
@@ -535,7 +539,7 @@ body[data-theme="obby"] {
 .duel-slot.slot-1 { box-shadow: inset 0 0 0 4px var(--lagoon); }
 .player-chip:disabled { opacity: .4; }
 
-.duel { gap: 10px; min-height: calc(100vh - 40px); }
+.duel { gap: 10px; min-height: calc(100vh - 40px); min-height: calc(100dvh - var(--app-pad-y)); }
 .duel-top { display: flex; align-items: center; }
 /* No pinch-zoom when two children tap at once. */
 .duel-sides { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; touch-action: none; }
